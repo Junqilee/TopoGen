@@ -1,0 +1,200 @@
+{
+  "id": 26,
+  "difficulty": "Extended",
+  "prompt": "Create a 20-component four-stage RC ladder network with parallel branches. Connect V_src (12V) node1-0. Main chain: R1 (1k) node1-2, C1 (0.1uF) node2-0; R2 (2k) node2-3, C2 (0.2uF) node3-0; R3 (3k) node3-4, C3 (0.3uF) node4-0; R4 (4k) node4-5, C4 (0.4uF) node5-0. Parallel stage 1: R5 (1.5k) node2-6, C5 (0.15uF) node6-0. Parallel stage 2: R6 (2.5k) node3-7, C6 (0.25uF) node7-0. Parallel stage 3: R7 (3.5k) node4-8, C7 (0.35uF) node8-0. Parallel stage 4: R8 (4.5k) node5-9, C8 (0.45uF) node9-0. Interstage connections: R9 (1k) node6-7, R10 (2k) node7-8, R11 (3k) node8-9, R12 (4k) node6-9.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_src",
+        "type": "Voltage",
+        "value": "12"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "C1",
+        "type": "Capacitor",
+        "value": "0.1uF"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "C2",
+        "type": "Capacitor",
+        "value": "0.2uF"
+      },
+      {
+        "id": "R3",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "C3",
+        "type": "Capacitor",
+        "value": "0.3uF"
+      },
+      {
+        "id": "R4",
+        "type": "Resistor",
+        "value": "4k"
+      },
+      {
+        "id": "C4",
+        "type": "Capacitor",
+        "value": "0.4uF"
+      },
+      {
+        "id": "R5",
+        "type": "Resistor",
+        "value": "1.5k"
+      },
+      {
+        "id": "C5",
+        "type": "Capacitor",
+        "value": "0.15uF"
+      },
+      {
+        "id": "R6",
+        "type": "Resistor",
+        "value": "2.5k"
+      },
+      {
+        "id": "C6",
+        "type": "Capacitor",
+        "value": "0.25uF"
+      },
+      {
+        "id": "R7",
+        "type": "Resistor",
+        "value": "3.5k"
+      },
+      {
+        "id": "C7",
+        "type": "Capacitor",
+        "value": "0.35uF"
+      },
+      {
+        "id": "R8",
+        "type": "Resistor",
+        "value": "4.5k"
+      },
+      {
+        "id": "C8",
+        "type": "Capacitor",
+        "value": "0.45uF"
+      },
+      {
+        "id": "R9",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R10",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R11",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "R12",
+        "type": "Resistor",
+        "value": "4k"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_src": [
+        "1",
+        "0"
+      ],
+      "R1": [
+        "1",
+        "2"
+      ],
+      "C1": [
+        "2",
+        "0"
+      ],
+      "R2": [
+        "2",
+        "3"
+      ],
+      "C2": [
+        "3",
+        "0"
+      ],
+      "R3": [
+        "3",
+        "4"
+      ],
+      "C3": [
+        "4",
+        "0"
+      ],
+      "R4": [
+        "4",
+        "5"
+      ],
+      "C4": [
+        "5",
+        "0"
+      ],
+      "R5": [
+        "2",
+        "6"
+      ],
+      "C5": [
+        "6",
+        "0"
+      ],
+      "R6": [
+        "3",
+        "7"
+      ],
+      "C6": [
+        "7",
+        "0"
+      ],
+      "R7": [
+        "4",
+        "8"
+      ],
+      "C7": [
+        "8",
+        "0"
+      ],
+      "R8": [
+        "5",
+        "9"
+      ],
+      "C8": [
+        "9",
+        "0"
+      ],
+      "R9": [
+        "6",
+        "7"
+      ],
+      "R10": [
+        "7",
+        "8"
+      ],
+      "R11": [
+        "8",
+        "9"
+      ],
+      "R12": [
+        "6",
+        "9"
+      ]
+    }
+  }
+}

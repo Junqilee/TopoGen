@@ -1,0 +1,200 @@
+{
+  "id": 25,
+  "difficulty": "Extended",
+  "prompt": "Create a complex grid network with 20 components. Connect V_main (15V) node1-0. Grid rows: R1 (1k) node1-2, R2 (2k) node2-3, R3 (3k) node3-4, R4 (4k) node4-0. R5 (1.5k) node1-5, R6 (2.5k) node5-6, R7 (3.5k) node6-7, R8 (4.5k) node7-0. Grid columns: R9 (1k) node2-5, R10 (2k) node3-6, R11 (3k) node4-7. Additional: C1 (0.1uF) node1-8, C2 (0.2uF) node2-8, C3 (0.3uF) node3-8, C4 (0.4uF) node4-8, C5 (0.5uF) node8-0. R12 (1k) node5-9, R13 (2k) node6-9, R14 (3k) node7-9, R15 (4k) node9-0.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_main",
+        "type": "Voltage",
+        "value": "15"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R3",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "R4",
+        "type": "Resistor",
+        "value": "4k"
+      },
+      {
+        "id": "R5",
+        "type": "Resistor",
+        "value": "1.5k"
+      },
+      {
+        "id": "R6",
+        "type": "Resistor",
+        "value": "2.5k"
+      },
+      {
+        "id": "R7",
+        "type": "Resistor",
+        "value": "3.5k"
+      },
+      {
+        "id": "R8",
+        "type": "Resistor",
+        "value": "4.5k"
+      },
+      {
+        "id": "R9",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R10",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R11",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "C1",
+        "type": "Capacitor",
+        "value": "0.1uF"
+      },
+      {
+        "id": "C2",
+        "type": "Capacitor",
+        "value": "0.2uF"
+      },
+      {
+        "id": "C3",
+        "type": "Capacitor",
+        "value": "0.3uF"
+      },
+      {
+        "id": "C4",
+        "type": "Capacitor",
+        "value": "0.4uF"
+      },
+      {
+        "id": "C5",
+        "type": "Capacitor",
+        "value": "0.5uF"
+      },
+      {
+        "id": "R12",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R13",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R14",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "R15",
+        "type": "Resistor",
+        "value": "4k"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_main": [
+        "1",
+        "0"
+      ],
+      "R1": [
+        "1",
+        "2"
+      ],
+      "R2": [
+        "2",
+        "3"
+      ],
+      "R3": [
+        "3",
+        "4"
+      ],
+      "R4": [
+        "4",
+        "0"
+      ],
+      "R5": [
+        "1",
+        "5"
+      ],
+      "R6": [
+        "5",
+        "6"
+      ],
+      "R7": [
+        "6",
+        "7"
+      ],
+      "R8": [
+        "7",
+        "0"
+      ],
+      "R9": [
+        "2",
+        "5"
+      ],
+      "R10": [
+        "3",
+        "6"
+      ],
+      "R11": [
+        "4",
+        "7"
+      ],
+      "C1": [
+        "1",
+        "8"
+      ],
+      "C2": [
+        "2",
+        "8"
+      ],
+      "C3": [
+        "3",
+        "8"
+      ],
+      "C4": [
+        "4",
+        "8"
+      ],
+      "C5": [
+        "8",
+        "0"
+      ],
+      "R12": [
+        "5",
+        "9"
+      ],
+      "R13": [
+        "6",
+        "9"
+      ],
+      "R14": [
+        "7",
+        "9"
+      ],
+      "R15": [
+        "9",
+        "0"
+      ]
+    }
+  }
+}

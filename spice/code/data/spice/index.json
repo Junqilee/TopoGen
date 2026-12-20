@@ -1,0 +1,185 @@
+{
+  "total_cases": 30,
+  "cases": [
+    {
+      "id": 1,
+      "difficulty": "Easy",
+      "directory": "data\\spice\\test1",
+      "input_file": "data\\spice\\test1\\input.json"
+    },
+    {
+      "id": 2,
+      "difficulty": "Easy",
+      "directory": "data\\spice\\test2",
+      "input_file": "data\\spice\\test2\\input.json"
+    },
+    {
+      "id": 3,
+      "difficulty": "Easy",
+      "directory": "data\\spice\\test3",
+      "input_file": "data\\spice\\test3\\input.json"
+    },
+    {
+      "id": 4,
+      "difficulty": "Easy",
+      "directory": "data\\spice\\test4",
+      "input_file": "data\\spice\\test4\\input.json"
+    },
+    {
+      "id": 5,
+      "difficulty": "Easy",
+      "directory": "data\\spice\\test5",
+      "input_file": "data\\spice\\test5\\input.json"
+    },
+    {
+      "id": 6,
+      "difficulty": "Medium",
+      "directory": "data\\spice\\test6",
+      "input_file": "data\\spice\\test6\\input.json"
+    },
+    {
+      "id": 7,
+      "difficulty": "Medium",
+      "directory": "data\\spice\\test7",
+      "input_file": "data\\spice\\test7\\input.json"
+    },
+    {
+      "id": 8,
+      "difficulty": "Medium",
+      "directory": "data\\spice\\test8",
+      "input_file": "data\\spice\\test8\\input.json"
+    },
+    {
+      "id": 9,
+      "difficulty": "Medium",
+      "directory": "data\\spice\\test9",
+      "input_file": "data\\spice\\test9\\input.json"
+    },
+    {
+      "id": 10,
+      "difficulty": "Medium",
+      "directory": "data\\spice\\test10",
+      "input_file": "data\\spice\\test10\\input.json"
+    },
+    {
+      "id": 11,
+      "difficulty": "Hard",
+      "directory": "data\\spice\\test11",
+      "input_file": "data\\spice\\test11\\input.json"
+    },
+    {
+      "id": 12,
+      "difficulty": "Hard",
+      "directory": "data\\spice\\test12",
+      "input_file": "data\\spice\\test12\\input.json"
+    },
+    {
+      "id": 13,
+      "difficulty": "Hard",
+      "directory": "data\\spice\\test13",
+      "input_file": "data\\spice\\test13\\input.json"
+    },
+    {
+      "id": 14,
+      "difficulty": "Hard",
+      "directory": "data\\spice\\test14",
+      "input_file": "data\\spice\\test14\\input.json"
+    },
+    {
+      "id": 15,
+      "difficulty": "Hard",
+      "directory": "data\\spice\\test15",
+      "input_file": "data\\spice\\test15\\input.json"
+    },
+    {
+      "id": 16,
+      "difficulty": "Extended",
+      "directory": "data\\spice\\test16",
+      "input_file": "data\\spice\\test16\\input.json"
+    },
+    {
+      "id": 17,
+      "difficulty": "Extended",
+      "directory": "data\\spice\\test17",
+      "input_file": "data\\spice\\test17\\input.json"
+    },
+    {
+      "id": 18,
+      "difficulty": "Extended",
+      "directory": "data\\spice\\test18",
+      "input_file": "data\\spice\\test18\\input.json"
+    },
+    {
+      "id": 19,
+      "difficulty": "Extended",
+      "directory": "data\\spice\\test19",
+      "input_file": "data\\spice\\test19\\input.json"
+    },
+    {
+      "id": 20,
+      "difficulty": "Extended",
+      "directory": "data\\spice\\test20",
+      "input_file": "data\\spice\\test20\\input.json"
+    },
+    {
+      "id": 21,
+      "difficulty": "Extended",
+      "directory": "data\\spice\\test21",
+      "input_file": "data\\spice\\test21\\input.json"
+    },
+    {
+      "id": 22,
+      "difficulty": "Extended",
+      "directory": "data\\spice\\test22",
+      "input_file": "data\\spice\\test22\\input.json"
+    },
+    {
+      "id": 23,
+      "difficulty": "Extended",
+      "directory": "data\\spice\\test23",
+      "input_file": "data\\spice\\test23\\input.json"
+    },
+    {
+      "id": 24,
+      "difficulty": "Extended",
+      "directory": "data\\spice\\test24",
+      "input_file": "data\\spice\\test24\\input.json"
+    },
+    {
+      "id": 25,
+      "difficulty": "Extended",
+      "directory": "data\\spice\\test25",
+      "input_file": "data\\spice\\test25\\input.json"
+    },
+    {
+      "id": 26,
+      "difficulty": "Extended",
+      "directory": "data\\spice\\test26",
+      "input_file": "data\\spice\\test26\\input.json"
+    },
+    {
+      "id": 27,
+      "difficulty": "Extended",
+      "directory": "data\\spice\\test27",
+      "input_file": "data\\spice\\test27\\input.json"
+    },
+    {
+      "id": 28,
+      "difficulty": "Extended",
+      "directory": "data\\spice\\test28",
+      "input_file": "data\\spice\\test28\\input.json"
+    },
+    {
+      "id": 29,
+      "difficulty": "Extended",
+      "directory": "data\\spice\\test29",
+      "input_file": "data\\spice\\test29\\input.json"
+    },
+    {
+      "id": 30,
+      "difficulty": "Extended",
+      "directory": "data\\spice\\test30",
+      "input_file": "data\\spice\\test30\\input.json"
+    }
+  ]
+}

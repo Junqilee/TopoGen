@@ -1,0 +1,19 @@
+* Case_22_Extended
+V_in 1 0 DC 10V
+RR1 1 2 1k
+C1 2 0 0.1uF
+RR2 2 3 2k
+C2 3 0 0.2uF
+RR3 3 4 3k
+C3 4 0 0.3uF
+RR4 1 5 1.5k
+C4 5 0 0.15uF
+RR5 2 6 2.5k
+C5 6 0 0.25uF
+RR6 3 7 3.5k
+C6 7 0 0.35uF
+RR7 5 8 1k
+RR8 6 8 2k
+RR9 7 8 3k
+.op
+.end

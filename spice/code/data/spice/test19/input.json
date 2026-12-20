@@ -1,0 +1,101 @@
+{
+  "id": 19,
+  "difficulty": "Extended",
+  "prompt": "Create a dual voltage divider network with 10 components. Connect a 15V DC source V_supply between node 1 and ground (node 0). Create first divider: R1 (1k) between node 1 and node 2, R2 (2k) between node 2 and node 0. Create second divider: R3 (3k) between node 1 and node 3, R4 (4k) between node 3 and node 0. Create third divider: R5 (5k) between node 1 and node 4, R6 (6k) between node 4 and node 0. Connect coupling resistors: R7 (1.5k) between node 2 and node 5, R8 (2.5k) between node 3 and node 5, R9 (3.5k) between node 4 and node 5.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_supply",
+        "type": "Voltage",
+        "value": "15"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R3",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "R4",
+        "type": "Resistor",
+        "value": "4k"
+      },
+      {
+        "id": "R5",
+        "type": "Resistor",
+        "value": "5k"
+      },
+      {
+        "id": "R6",
+        "type": "Resistor",
+        "value": "6k"
+      },
+      {
+        "id": "R7",
+        "type": "Resistor",
+        "value": "1.5k"
+      },
+      {
+        "id": "R8",
+        "type": "Resistor",
+        "value": "2.5k"
+      },
+      {
+        "id": "R9",
+        "type": "Resistor",
+        "value": "3.5k"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_supply": [
+        "1",
+        "0"
+      ],
+      "R1": [
+        "1",
+        "2"
+      ],
+      "R2": [
+        "2",
+        "0"
+      ],
+      "R3": [
+        "1",
+        "3"
+      ],
+      "R4": [
+        "3",
+        "0"
+      ],
+      "R5": [
+        "1",
+        "4"
+      ],
+      "R6": [
+        "4",
+        "0"
+      ],
+      "R7": [
+        "2",
+        "5"
+      ],
+      "R8": [
+        "3",
+        "5"
+      ],
+      "R9": [
+        "4",
+        "5"
+      ]
+    }
+  }
+}

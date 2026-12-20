@@ -1,0 +1,38 @@
+{
+  "id": 6,
+  "difficulty": "Medium",
+  "prompt": "Design an RC low-pass filter. A 5V DC source V_in is connected between node 1 and ground (node 0). A 10k resistor R_filter connects node 1 to node 2. A 1uF capacitor C_filter connects node 2 to ground.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_in",
+        "type": "Voltage",
+        "value": "5"
+      },
+      {
+        "id": "R_filter",
+        "type": "Resistor",
+        "value": "10k"
+      },
+      {
+        "id": "C_filter",
+        "type": "Capacitor",
+        "value": "1uF"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_in": [
+        "1",
+        "0"
+      ],
+      "R_filter": [
+        "1",
+        "2"
+      ],
+      "C_filter": [
+        "2",
+        "0"
+      ]
+    }
+  }
+}

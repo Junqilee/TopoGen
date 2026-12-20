@@ -1,0 +1,22 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.local
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Experiment and simulator outputs
+experiment_results/
+outputs/
+*.log
+*.tmp
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,253 @@
+{
+  "id": 28,
+  "difficulty": "Extended",
+  "prompt": "Create a 25-component large electronic circuit network with a 3x3 grid-like structure. The circuit includes resistors, capacitors, and a voltage source arranged in a grid pattern. Specifically: A 15V DC voltage source V_supply is connected between node 1 (positive) and ground (node 0). Rows of resistors: R1 (1k) connects nodes 1-2, R2 (2k) connects nodes 2-3, R3 (3k) connects nodes 3-4, R4 (4k) connects nodes 4-5, R5 (5k) connects nodes 5-0. Another row: R6 (1.5k) connects nodes 1-6, R7 (2.5k) connects nodes 6-7, R8 (3.5k) connects nodes 7-8, R9 (4.5k) connects nodes 8-9, R10 (5.5k) connects nodes 9-0. Columns: R11 (1k) connects nodes 2-6, R12 (2k) connects nodes 3-7, R13 (3k) connects nodes 4-8, R14 (4k) connects nodes 5-9. Capacitor banks: C1 (0.1uF) connects nodes 2-10, C2 (0.2uF) connects nodes 3-10, C3 (0.3uF) connects nodes 4-10, C4 (0.4uF) connects nodes 5-10, C5 (0.5uF) connects nodes 10-0. Another capacitor bank: C6 (0.6uF) connects nodes 6-11, C7 (0.7uF) connects nodes 7-11, C8 (0.8uF) connects nodes 8-11, C9 (0.9uF) connects nodes 9-11, C10 (1uF) connects nodes 11-0. Interconnecting resistors: R15 (5k) connects nodes 10-11, R16 (1k) connects nodes 2-11, R17 (2k) connects nodes 6-10. ",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_supply",
+        "type": "Voltage",
+        "value": "15"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R3",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "R4",
+        "type": "Resistor",
+        "value": "4k"
+      },
+      {
+        "id": "R5",
+        "type": "Resistor",
+        "value": "5k"
+      },
+      {
+        "id": "R6",
+        "type": "Resistor",
+        "value": "1.5k"
+      },
+      {
+        "id": "R7",
+        "type": "Resistor",
+        "value": "2.5k"
+      },
+      {
+        "id": "R8",
+        "type": "Resistor",
+        "value": "3.5k"
+      },
+      {
+        "id": "R9",
+        "type": "Resistor",
+        "value": "4.5k"
+      },
+      {
+        "id": "R10",
+        "type": "Resistor",
+        "value": "5.5k"
+      },
+      {
+        "id": "C1",
+        "type": "Capacitor",
+        "value": "0.1uF"
+      },
+      {
+        "id": "C2",
+        "type": "Capacitor",
+        "value": "0.2uF"
+      },
+      {
+        "id": "C3",
+        "type": "Capacitor",
+        "value": "0.3uF"
+      },
+      {
+        "id": "C4",
+        "type": "Capacitor",
+        "value": "0.4uF"
+      },
+      {
+        "id": "C5",
+        "type": "Capacitor",
+        "value": "0.5uF"
+      },
+      {
+        "id": "C6",
+        "type": "Capacitor",
+        "value": "0.6uF"
+      },
+      {
+        "id": "C7",
+        "type": "Capacitor",
+        "value": "0.7uF"
+      },
+      {
+        "id": "C8",
+        "type": "Capacitor",
+        "value": "0.8uF"
+      },
+      {
+        "id": "R11",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R12",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R13",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "R14",
+        "type": "Resistor",
+        "value": "4k"
+      },
+      {
+        "id": "R15",
+        "type": "Resistor",
+        "value": "5k"
+      },
+      {
+        "id": "R16",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R17",
+        "type": "Resistor",
+        "value": "2k"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_supply": [
+        "1",
+        "0"
+      ],
+      "R1": [
+        "1",
+        "2"
+      ],
+      "R2": [
+        "2",
+        "3"
+      ],
+      "R3": [
+        "3",
+        "4"
+      ],
+      "R4": [
+        "4",
+        "5"
+      ],
+      "R5": [
+        "5",
+        "0"
+      ],
+      "R6": [
+        "1",
+        "6"
+      ],
+      "R7": [
+        "6",
+        "7"
+      ],
+      "R8": [
+        "7",
+        "8"
+      ],
+      "R9": [
+        "8",
+        "9"
+      ],
+      "R10": [
+        "9",
+        "0"
+      ],
+      "C1": [
+        "2",
+        "10"
+      ],
+      "C2": [
+        "3",
+        "10"
+      ],
+      "C3": [
+        "4",
+        "10"
+      ],
+      "C4": [
+        "5",
+        "10"
+      ],
+      "C5": [
+        "10",
+        "0"
+      ],
+      "C6": [
+        "6",
+        "11"
+      ],
+      "C7": [
+        "7",
+        "11"
+      ],
+      "C8": [
+        "8",
+        "11"
+      ],
+      "C9": [
+        "9",
+        "11"
+      ],
+      "C10": [
+        "11",
+        "0"
+      ],
+      "R11": [
+        "2",
+        "6"
+      ],
+      "R12": [
+        "3",
+        "7"
+      ],
+      "R13": [
+        "4",
+        "8"
+      ],
+      "R14": [
+        "5",
+        "9"
+      ],
+      "R15": [
+        "10",
+        "11"
+      ],
+      "R16": [
+        "2",
+        "11"
+      ],
+      "R17": [
+        "6",
+        "10"
+      ]
+    }
+  }
+}

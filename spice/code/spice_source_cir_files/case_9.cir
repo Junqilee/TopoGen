@@ -1,0 +1,7 @@
+* Case_9_Medium
+V_bat 1 0 DC 12V
+RR_sw 1 2 0.1
+RR_charge 2 3 10k
+C_charge 3 0 100uF
+.op
+.end

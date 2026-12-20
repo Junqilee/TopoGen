@@ -1,0 +1,8 @@
+* Case_17_Extended
+V_src 1 0 DC 9V
+RR1 1 2 1k
+RR2 2 0 2k
+RR3 2 3 3k
+RR4 3 0 4k
+.op
+.end

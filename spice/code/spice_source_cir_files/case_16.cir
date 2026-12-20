@@ -1,0 +1,8 @@
+* Case_16_Extended
+V1 1 0 DC 12V
+RR1 1 2 1k
+RR2 2 3 2k
+RR3 3 4 3k
+RR4 4 0 4k
+.op
+.end

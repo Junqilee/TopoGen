@@ -1,0 +1,11 @@
+* Case_15_Hard
+V_a 1 0 DC 1V
+V_b 2 0 DC 2V
+V_c 3 0 DC 3V
+RR_a 1 6 2k
+RR_b 2 6 3k
+RR_c 3 6 6k
+RR_f 5 6 6k
+E_opamp 5 0 0 6 1e6
+.op
+.end

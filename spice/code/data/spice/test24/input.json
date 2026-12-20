@@ -1,0 +1,155 @@
+{
+  "id": 24,
+  "difficulty": "Extended",
+  "prompt": "Create a multi-source RC network with 15 components. Connect V1 (5V) node1-0, V2 (3V) node2-0. Main path: R1 (1k) node1-3, C1 (0.1uF) node3-0. Secondary: R2 (2k) node2-4, C2 (0.2uF) node4-0. Interconnect: R3 (3k) node3-5, R4 (4k) node4-5, C3 (0.3uF) node5-0. Additional: R5 (1.5k) node1-6, R6 (2.5k) node2-6, C4 (0.15uF) node6-0. R7 (1k) node3-7, R8 (2k) node4-7, C5 (0.25uF) node7-0, R9 (3k) node6-7.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V1",
+        "type": "Voltage",
+        "value": "5"
+      },
+      {
+        "id": "V2",
+        "type": "Voltage",
+        "value": "3"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "C1",
+        "type": "Capacitor",
+        "value": "0.1uF"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "C2",
+        "type": "Capacitor",
+        "value": "0.2uF"
+      },
+      {
+        "id": "R3",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "R4",
+        "type": "Resistor",
+        "value": "4k"
+      },
+      {
+        "id": "C3",
+        "type": "Capacitor",
+        "value": "0.3uF"
+      },
+      {
+        "id": "R5",
+        "type": "Resistor",
+        "value": "1.5k"
+      },
+      {
+        "id": "R6",
+        "type": "Resistor",
+        "value": "2.5k"
+      },
+      {
+        "id": "C4",
+        "type": "Capacitor",
+        "value": "0.15uF"
+      },
+      {
+        "id": "R7",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R8",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "C5",
+        "type": "Capacitor",
+        "value": "0.25uF"
+      },
+      {
+        "id": "R9",
+        "type": "Resistor",
+        "value": "3k"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V1": [
+        "1",
+        "0"
+      ],
+      "V2": [
+        "2",
+        "0"
+      ],
+      "R1": [
+        "1",
+        "3"
+      ],
+      "C1": [
+        "3",
+        "0"
+      ],
+      "R2": [
+        "2",
+        "4"
+      ],
+      "C2": [
+        "4",
+        "0"
+      ],
+      "R3": [
+        "3",
+        "5"
+      ],
+      "R4": [
+        "4",
+        "5"
+      ],
+      "C3": [
+        "5",
+        "0"
+      ],
+      "R5": [
+        "1",
+        "6"
+      ],
+      "R6": [
+        "2",
+        "6"
+      ],
+      "C4": [
+        "6",
+        "0"
+      ],
+      "R7": [
+        "3",
+        "7"
+      ],
+      "R8": [
+        "4",
+        "7"
+      ],
+      "C5": [
+        "7",
+        "0"
+      ],
+      "R9": [
+        "6",
+        "7"
+      ]
+    }
+  }
+}

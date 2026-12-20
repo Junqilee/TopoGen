@@ -1,0 +1,13 @@
+* Case_20_Extended
+V_power 1 0 DC 12V
+RR1 1 2 1k
+RR2 2 3 2k
+RR3 3 0 3k
+C1 1 4 0.1uF
+C2 2 4 0.2uF
+C3 3 4 0.3uF
+C4 4 0 0.4uF
+RR4 1 5 1.5k
+RR5 5 0 2.5k
+.op
+.end

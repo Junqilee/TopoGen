@@ -1,0 +1,38 @@
+{
+  "id": 4,
+  "difficulty": "Easy",
+  "prompt": "Design a parallel resistor circuit. Connect a 9V voltage source named V_power between node 1 and ground (node 0). Connect a 1k ohm resistor R1 between node 1 and node 0. Connect a 2k ohm resistor R2 also between node 1 and node 0.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_power",
+        "type": "Voltage",
+        "value": "9"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "2k"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_power": [
+        "1",
+        "0"
+      ],
+      "R1": [
+        "1",
+        "0"
+      ],
+      "R2": [
+        "1",
+        "0"
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+
+                    V_c (3V)
+                       |
+                      [RR_c] 6k
+                       |
+    V_a (1V)           |
+       |               |
+      [RR_a] 2k        |
+       |               |
+       +---------------+----+ 
+       |               |    |
+      [RR_b] 3k        |   [RR_f] 6k
+       |               |    |
+    V_b (2V)           |    |
+                       |    |
+                   +---+----+
+                   |        |
+                   | OPAMP  |>--- Output (Node 5)
+                   |        |
+                   +--------+
+                       |
+                      GND (Node 0)
+
+Notes:
+- All resistors are connected to Node 6 at the junction point.
+- The op-amp's negative input is connected to Node 6.
+- The op-amp's positive input is grounded (Node 0).

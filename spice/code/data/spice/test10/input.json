@@ -1,0 +1,74 @@
+{
+  "id": 10,
+  "difficulty": "Medium",
+  "prompt": "Create a dual power supply RC network. Connect a +5V source V_plus between node 1 and ground (node 0). Connect a -5V source V_minus between node 0 and node 4. Connect a 1k resistor R1 between node 1 and node 2. Connect a 2.2k resistor R2 between node 2 and node 3. Connect a 0.47uF capacitor C1 between node 3 and ground. Connect a 1.5k resistor R3 between node 4 and node 5. Connect a 0.1uF capacitor C2 between node 5 and ground.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_plus",
+        "type": "Voltage",
+        "value": "5"
+      },
+      {
+        "id": "V_minus",
+        "type": "Voltage",
+        "value": "5"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "2.2k"
+      },
+      {
+        "id": "C1",
+        "type": "Capacitor",
+        "value": "0.47uF"
+      },
+      {
+        "id": "R3",
+        "type": "Resistor",
+        "value": "1.5k"
+      },
+      {
+        "id": "C2",
+        "type": "Capacitor",
+        "value": "0.1uF"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_plus": [
+        "1",
+        "0"
+      ],
+      "V_minus": [
+        "0",
+        "4"
+      ],
+      "R1": [
+        "1",
+        "2"
+      ],
+      "R2": [
+        "2",
+        "3"
+      ],
+      "C1": [
+        "3",
+        "0"
+      ],
+      "R3": [
+        "4",
+        "5"
+      ],
+      "C2": [
+        "5",
+        "0"
+      ]
+    }
+  }
+}

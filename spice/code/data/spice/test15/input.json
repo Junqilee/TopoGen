@@ -1,0 +1,85 @@
+{
+  "id": 15,
+  "difficulty": "Hard",
+  "prompt": "Design an inverting summing amplifier. Connect three input voltages: V_a (1V) between node 1 and ground, V_b (2V) between node 2 and ground, and V_c (3V) between node 3 and ground. Connect three input resistors: R_a (2k) between V_a (node 1) and the summing node 6, R_b (3k) between V_b (node 2) and node 6, and R_c (6k) between V_c (node 3) and node 6. Connect a 6k feedback resistor R_f between the output node 5 and the summing node 6. Connect the non-inverting input of the op-amp to ground. Use a voltage-controlled voltage source as an ideal op-amp.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_a",
+        "type": "Voltage",
+        "value": "1"
+      },
+      {
+        "id": "V_b",
+        "type": "Voltage",
+        "value": "2"
+      },
+      {
+        "id": "V_c",
+        "type": "Voltage",
+        "value": "3"
+      },
+      {
+        "id": "R_a",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R_b",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "R_c",
+        "type": "Resistor",
+        "value": "6k"
+      },
+      {
+        "id": "R_f",
+        "type": "Resistor",
+        "value": "6k"
+      },
+      {
+        "id": "E_opamp",
+        "type": "Voltage",
+        "value": "1e6"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_a": [
+        "1",
+        "0"
+      ],
+      "V_b": [
+        "2",
+        "0"
+      ],
+      "V_c": [
+        "3",
+        "0"
+      ],
+      "R_a": [
+        "1",
+        "6"
+      ],
+      "R_b": [
+        "2",
+        "6"
+      ],
+      "R_c": [
+        "3",
+        "6"
+      ],
+      "R_f": [
+        "5",
+        "6"
+      ],
+      "E_opamp": [
+        "5",
+        "0",
+        "0",
+        "6"
+      ]
+    }
+  }
+}

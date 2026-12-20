@@ -1,0 +1,36 @@
+[
+  {
+    "id": 1,
+    "difficulty": "Easy",
+    "prompt": "Create a simple voltage divider circuit. Connect a 10V DC voltage source named V1 between node 1 (positive) and node 0 (ground). Connect a 2k ohm resistor R1 between node 1 and node 2. Connect a 3k ohm resistor R2 between node 2 and node 0.",
+    "gt_gir": {
+      "explicit_entity_tensor": [
+        {"id": "V1", "type": "Voltage", "value": "10V"},
+        {"id": "R1", "type": "Resistor", "value": "2k"},
+        {"id": "R2", "type": "Resistor", "value": "3k"}
+      ],
+      "logical_dependency_tensor": {
+        "V1": ["1", "0"],
+        "R1": ["1", "2"],
+        "R2": ["2", "0"]
+      }
+    }
+  },
+  {
+    "id": 2,
+    "difficulty": "Easy",
+    "prompt": "Design a simple series circuit with two resistors. A 12V power supply named V_src is connected between node 1 and ground (node 0). Connect a 1.5k ohm resistor R_a between node 1 and node 2. Connect a 2.2k ohm resistor R_b between node 2 and node 0.",
+    "gt_gir": {
+      "explicit_entity_tensor": [
+        {"id": "V_src", "type": "Voltage", "value": "12V"},
+        {"id": "R_a", "type": "Resistor", "value": "1.5k"},
+        {"id": "R_b", "type": "Resistor", "value": "2.2k"}
+      ],
+      "logical_dependency_tensor": {
+        "V_src": ["1", "0"],
+        "R_a": ["1", "2"],
+        "R_b": ["2", "0"]
+      }
+    }
+  }
+]

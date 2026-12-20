@@ -1,0 +1,101 @@
+{
+  "id": 21,
+  "difficulty": "Extended",
+  "prompt": "Create a multi-branch resistor network with 10 components. Connect a 9V source V_main between node 1 and ground (node 0). Main branch: R1 (1k) node1-2, R2 (2k) node2-0. Parallel branch 1: R3 (1.5k) node1-3, R4 (2.5k) node3-0. Parallel branch 2: R5 (3k) node1-4, R6 (4k) node4-0. Interconnecting: R7 (1k) node2-5, R8 (2k) node3-5, R9 (3k) node4-5.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_main",
+        "type": "Voltage",
+        "value": "9"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R3",
+        "type": "Resistor",
+        "value": "1.5k"
+      },
+      {
+        "id": "R4",
+        "type": "Resistor",
+        "value": "2.5k"
+      },
+      {
+        "id": "R5",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "R6",
+        "type": "Resistor",
+        "value": "4k"
+      },
+      {
+        "id": "R7",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R8",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R9",
+        "type": "Resistor",
+        "value": "3k"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_main": [
+        "1",
+        "0"
+      ],
+      "R1": [
+        "1",
+        "2"
+      ],
+      "R2": [
+        "2",
+        "0"
+      ],
+      "R3": [
+        "1",
+        "3"
+      ],
+      "R4": [
+        "3",
+        "0"
+      ],
+      "R5": [
+        "1",
+        "4"
+      ],
+      "R6": [
+        "4",
+        "0"
+      ],
+      "R7": [
+        "2",
+        "5"
+      ],
+      "R8": [
+        "3",
+        "5"
+      ],
+      "R9": [
+        "4",
+        "5"
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+* Case_12_Hard
+V_sig 1 0 DC 2V
+RR1 2 0 1k
+RR2 3 2 4.7k
+E_opamp 3 0 1 2 1e6
+.op
+.end

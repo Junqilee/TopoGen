@@ -1,0 +1,24 @@
+* Case_25_Extended
+V_main 1 0 DC 15V
+RR1 1 2 1k
+RR2 2 3 2k
+RR3 3 4 3k
+RR4 4 0 4k
+RR5 1 5 1.5k
+RR6 5 6 2.5k
+RR7 6 7 3.5k
+RR8 7 0 4.5k
+RR9 2 5 1k
+RR10 3 6 2k
+RR11 4 7 3k
+C1 1 8 0.1uF
+C2 2 8 0.2uF
+C3 3 8 0.3uF
+C4 4 8 0.4uF
+C5 8 0 0.5uF
+RR12 5 9 1k
+RR13 6 9 2k
+RR14 7 9 3k
+RR15 9 0 4k
+.op
+.end

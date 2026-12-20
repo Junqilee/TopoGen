@@ -1,0 +1,7 @@
+* Case_11_Hard
+V_in 1 0 DC 1V
+RR_in 1 2 1k
+RR_f 3 2 10k
+E_opamp 3 0 0 2 1e6
+.op
+.end

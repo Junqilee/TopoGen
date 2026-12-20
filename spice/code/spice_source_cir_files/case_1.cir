@@ -1,0 +1,6 @@
+* Case_1_Easy
+V1 1 0 DC 10V
+RR1 1 2 2k
+RR2 2 0 3k
+.op
+.end

@@ -1,0 +1,101 @@
+{
+  "id": 20,
+  "difficulty": "Extended",
+  "prompt": "Create a complex RC network with 10 components. Connect a 12V DC source V_power between node 1 and ground (node 0). Connect resistors: R1 (1k) node1-2, R2 (2k) node2-3, R3 (3k) node3-0. Connect capacitors: C1 (0.1uF) node1-4, C2 (0.2uF) node2-4, C3 (0.3uF) node3-4, C4 (0.4uF) node4-0. Connect additional resistors: R4 (1.5k) node1-5, R5 (2.5k) node5-0.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_power",
+        "type": "Voltage",
+        "value": "12"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R3",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "C1",
+        "type": "Capacitor",
+        "value": "0.1uF"
+      },
+      {
+        "id": "C2",
+        "type": "Capacitor",
+        "value": "0.2uF"
+      },
+      {
+        "id": "C3",
+        "type": "Capacitor",
+        "value": "0.3uF"
+      },
+      {
+        "id": "C4",
+        "type": "Capacitor",
+        "value": "0.4uF"
+      },
+      {
+        "id": "R4",
+        "type": "Resistor",
+        "value": "1.5k"
+      },
+      {
+        "id": "R5",
+        "type": "Resistor",
+        "value": "2.5k"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_power": [
+        "1",
+        "0"
+      ],
+      "R1": [
+        "1",
+        "2"
+      ],
+      "R2": [
+        "2",
+        "3"
+      ],
+      "R3": [
+        "3",
+        "0"
+      ],
+      "C1": [
+        "1",
+        "4"
+      ],
+      "C2": [
+        "2",
+        "4"
+      ],
+      "C3": [
+        "3",
+        "4"
+      ],
+      "C4": [
+        "4",
+        "0"
+      ],
+      "R4": [
+        "1",
+        "5"
+      ],
+      "R5": [
+        "5",
+        "0"
+      ]
+    }
+  }
+}

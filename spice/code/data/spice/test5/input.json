@@ -1,0 +1,47 @@
+{
+  "id": 5,
+  "difficulty": "Easy",
+  "prompt": "Create a three-resistor voltage divider network. A 15V source named V_supply is connected between node 1 and ground (node 0). Connect a 1k ohm resistor R1 between node 1 and node 2. Connect a 2k ohm resistor R2 between node 2 and node 3. Connect a 3k ohm resistor R3 between node 3 and ground.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_supply",
+        "type": "Voltage",
+        "value": "15"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R3",
+        "type": "Resistor",
+        "value": "3k"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_supply": [
+        "1",
+        "0"
+      ],
+      "R1": [
+        "1",
+        "2"
+      ],
+      "R2": [
+        "2",
+        "3"
+      ],
+      "R3": [
+        "3",
+        "0"
+      ]
+    }
+  }
+}

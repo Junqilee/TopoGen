@@ -1,0 +1,6 @@
+* Case_2_Easy
+V_bat 1 0 DC 5V
+RR_led 1 2 220
+RD1 2 0 10
+.op
+.end

@@ -1,0 +1,6 @@
+* Test Circuit
+V1 1 0 DC 10V
+R1 1 2 1k
+R2 2 0 2k
+.op
+.end

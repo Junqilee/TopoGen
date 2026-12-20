@@ -1,0 +1,7 @@
+* Case_5_Easy
+V_supply 1 0 DC 15V
+RR1 1 2 1k
+RR2 2 3 2k
+RR3 3 0 3k
+.op
+.end

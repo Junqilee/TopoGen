@@ -1,0 +1,155 @@
+{
+  "id": 22,
+  "difficulty": "Extended",
+  "prompt": "Create a three-stage RC ladder network with 15 components. Connect 10V source V_in at node1-0. Stage1: R1 (1k) node1-2, C1 (0.1uF) node2-0. Stage2: R2 (2k) node2-3, C2 (0.2uF) node3-0. Stage3: R3 (3k) node3-4, C3 (0.3uF) node4-0. Additional parallel paths: R4 (1.5k) node1-5, C4 (0.15uF) node5-0; R5 (2.5k) node2-6, C5 (0.25uF) node6-0; R6 (3.5k) node3-7, C6 (0.35uF) node7-0; R7 (1k) node5-8, R8 (2k) node6-8, R9 (3k) node7-8.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_in",
+        "type": "Voltage",
+        "value": "10"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "C1",
+        "type": "Capacitor",
+        "value": "0.1uF"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "C2",
+        "type": "Capacitor",
+        "value": "0.2uF"
+      },
+      {
+        "id": "R3",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "C3",
+        "type": "Capacitor",
+        "value": "0.3uF"
+      },
+      {
+        "id": "R4",
+        "type": "Resistor",
+        "value": "1.5k"
+      },
+      {
+        "id": "C4",
+        "type": "Capacitor",
+        "value": "0.15uF"
+      },
+      {
+        "id": "R5",
+        "type": "Resistor",
+        "value": "2.5k"
+      },
+      {
+        "id": "C5",
+        "type": "Capacitor",
+        "value": "0.25uF"
+      },
+      {
+        "id": "R6",
+        "type": "Resistor",
+        "value": "3.5k"
+      },
+      {
+        "id": "C6",
+        "type": "Capacitor",
+        "value": "0.35uF"
+      },
+      {
+        "id": "R7",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R8",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R9",
+        "type": "Resistor",
+        "value": "3k"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_in": [
+        "1",
+        "0"
+      ],
+      "R1": [
+        "1",
+        "2"
+      ],
+      "C1": [
+        "2",
+        "0"
+      ],
+      "R2": [
+        "2",
+        "3"
+      ],
+      "C2": [
+        "3",
+        "0"
+      ],
+      "R3": [
+        "3",
+        "4"
+      ],
+      "C3": [
+        "4",
+        "0"
+      ],
+      "R4": [
+        "1",
+        "5"
+      ],
+      "C4": [
+        "5",
+        "0"
+      ],
+      "R5": [
+        "2",
+        "6"
+      ],
+      "C5": [
+        "6",
+        "0"
+      ],
+      "R6": [
+        "3",
+        "7"
+      ],
+      "C6": [
+        "7",
+        "0"
+      ],
+      "R7": [
+        "5",
+        "8"
+      ],
+      "R8": [
+        "6",
+        "8"
+      ],
+      "R9": [
+        "7",
+        "8"
+      ]
+    }
+  }
+}

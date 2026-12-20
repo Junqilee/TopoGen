@@ -1,0 +1,65 @@
+{
+  "id": 8,
+  "difficulty": "Medium",
+  "prompt": "Create a Wheatstone bridge circuit. Connect a 10V source V_bridge between node 1 (positive) and node 0 (ground). Connect four resistors: R1 (1k) between node 1 and node 2, R2 (2k) between node 2 and node 0, R3 (1.5k) between node 1 and node 3, R4 (3k) between node 3 and node 0. Connect a voltmeter modeled as 1M resistor R_g between nodes 2 and 3 to measure the bridge imbalance.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_bridge",
+        "type": "Voltage",
+        "value": "10"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R3",
+        "type": "Resistor",
+        "value": "1.5k"
+      },
+      {
+        "id": "R4",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "R_g",
+        "type": "Resistor",
+        "value": "1M"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_bridge": [
+        "1",
+        "0"
+      ],
+      "R1": [
+        "1",
+        "2"
+      ],
+      "R2": [
+        "2",
+        "0"
+      ],
+      "R3": [
+        "1",
+        "3"
+      ],
+      "R4": [
+        "3",
+        "0"
+      ],
+      "R_g": [
+        "2",
+        "3"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+* Case_19_Extended
+V_supply 1 0 DC 15V
+RR1 1 2 1k
+RR2 2 0 2k
+RR3 1 3 3k
+RR4 3 0 4k
+RR5 1 4 5k
+RR6 4 0 6k
+RR7 2 5 1.5k
+RR8 3 5 2.5k
+RR9 4 5 3.5k
+.op
+.end

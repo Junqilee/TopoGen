@@ -1,0 +1,6 @@
+* Case_3_Easy
+V_src 1 0 DC 12V
+RR_a 1 2 1.5k
+RR_b 2 0 2.2k
+.op
+.end

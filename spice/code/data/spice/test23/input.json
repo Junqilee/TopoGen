@@ -1,0 +1,155 @@
+{
+  "id": 23,
+  "difficulty": "Extended",
+  "prompt": "Create a mesh resistor network with 15 components. Connect 12V source V_supply at node1-0. Mesh1: R1 (1k) node1-2, R2 (2k) node2-3, R3 (3k) node3-4, R4 (4k) node4-0. Mesh2: R5 (1.5k) node1-5, R6 (2.5k) node5-6, R7 (3.5k) node6-7, R8 (4.5k) node7-0. Interconnections: R9 (1k) node2-5, R10 (2k) node3-6, R11 (3k) node4-7. Additional: R12 (1k) node5-8, R13 (2k) node6-8, R14 (3k) node7-8, R15 (4k) node8-0.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_supply",
+        "type": "Voltage",
+        "value": "12"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R3",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "R4",
+        "type": "Resistor",
+        "value": "4k"
+      },
+      {
+        "id": "R5",
+        "type": "Resistor",
+        "value": "1.5k"
+      },
+      {
+        "id": "R6",
+        "type": "Resistor",
+        "value": "2.5k"
+      },
+      {
+        "id": "R7",
+        "type": "Resistor",
+        "value": "3.5k"
+      },
+      {
+        "id": "R8",
+        "type": "Resistor",
+        "value": "4.5k"
+      },
+      {
+        "id": "R9",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R10",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R11",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "R12",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R13",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R14",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "R15",
+        "type": "Resistor",
+        "value": "4k"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_supply": [
+        "1",
+        "0"
+      ],
+      "R1": [
+        "1",
+        "2"
+      ],
+      "R2": [
+        "2",
+        "3"
+      ],
+      "R3": [
+        "3",
+        "4"
+      ],
+      "R4": [
+        "4",
+        "0"
+      ],
+      "R5": [
+        "1",
+        "5"
+      ],
+      "R6": [
+        "5",
+        "6"
+      ],
+      "R7": [
+        "6",
+        "7"
+      ],
+      "R8": [
+        "7",
+        "0"
+      ],
+      "R9": [
+        "2",
+        "5"
+      ],
+      "R10": [
+        "3",
+        "6"
+      ],
+      "R11": [
+        "4",
+        "7"
+      ],
+      "R12": [
+        "5",
+        "8"
+      ],
+      "R13": [
+        "6",
+        "8"
+      ],
+      "R14": [
+        "7",
+        "8"
+      ],
+      "R15": [
+        "8",
+        "0"
+      ]
+    }
+  }
+}

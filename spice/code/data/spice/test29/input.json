@@ -1,0 +1,245 @@
+{
+  "id": 29,
+  "difficulty": "Extended",
+  "prompt": "Create a 25-component multi-source RC network with three voltage sources in a grid-like configuration. Connect V1 (12V) node1-0, V2 (6V) node2-0, V3 (3V) node3-0. First summing node: R1 (1k) node1-4, R2 (2k) node2-4, R3 (3k) node3-4, C1 (0.1uF) node4-0. Second summing node: R4 (1.5k) node1-5, R5 (2.5k) node2-5, R6 (3.5k) node3-5, C2 (0.2uF) node5-0. Interconnection: R7 (4.5k) node4-6, R8 (5.5k) node5-6, C3 (0.3uF) node6-0. Capacitive coupling: C4 (0.4uF) node1-7, C5 (0.5uF) node2-7, C6 (0.6uF) node3-7, C7 (0.7uF) node7-0. Output stage: R9 (1k) node4-8, R10 (2k) node5-8, R11 (3k) node6-8, C8 (0.8uF) node8-0. Cross connections: R12 (4k) node7-8, R13 (5k) node1-8, R14 (1.5k) node2-6, R15 (2.5k) node3-5.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V1",
+        "type": "Voltage",
+        "value": "12"
+      },
+      {
+        "id": "V2",
+        "type": "Voltage",
+        "value": "6"
+      },
+      {
+        "id": "V3",
+        "type": "Voltage",
+        "value": "3"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R3",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "R4",
+        "type": "Resistor",
+        "value": "4k"
+      },
+      {
+        "id": "R5",
+        "type": "Resistor",
+        "value": "5k"
+      },
+      {
+        "id": "R6",
+        "type": "Resistor",
+        "value": "1.5k"
+      },
+      {
+        "id": "R7",
+        "type": "Resistor",
+        "value": "2.5k"
+      },
+      {
+        "id": "R8",
+        "type": "Resistor",
+        "value": "3.5k"
+      },
+      {
+        "id": "R9",
+        "type": "Resistor",
+        "value": "4.5k"
+      },
+      {
+        "id": "R10",
+        "type": "Resistor",
+        "value": "5.5k"
+      },
+      {
+        "id": "C1",
+        "type": "Capacitor",
+        "value": "0.1uF"
+      },
+      {
+        "id": "C2",
+        "type": "Capacitor",
+        "value": "0.2uF"
+      },
+      {
+        "id": "C3",
+        "type": "Capacitor",
+        "value": "0.3uF"
+      },
+      {
+        "id": "C4",
+        "type": "Capacitor",
+        "value": "0.4uF"
+      },
+      {
+        "id": "C5",
+        "type": "Capacitor",
+        "value": "0.5uF"
+      },
+      {
+        "id": "C6",
+        "type": "Capacitor",
+        "value": "0.6uF"
+      },
+      {
+        "id": "C7",
+        "type": "Capacitor",
+        "value": "0.7uF"
+      },
+      {
+        "id": "C8",
+        "type": "Capacitor",
+        "value": "0.8uF"
+      },
+      {
+        "id": "R11",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R12",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R13",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "R14",
+        "type": "Resistor",
+        "value": "4k"
+      },
+      {
+        "id": "R15",
+        "type": "Resistor",
+        "value": "5k"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V1": [
+        "1",
+        "0"
+      ],
+      "V2": [
+        "2",
+        "0"
+      ],
+      "V3": [
+        "3",
+        "0"
+      ],
+      "R1": [
+        "1",
+        "4"
+      ],
+      "R2": [
+        "2",
+        "4"
+      ],
+      "R3": [
+        "3",
+        "4"
+      ],
+      "C1": [
+        "4",
+        "0"
+      ],
+      "R4": [
+        "1",
+        "5"
+      ],
+      "R5": [
+        "2",
+        "5"
+      ],
+      "R6": [
+        "3",
+        "5"
+      ],
+      "C2": [
+        "5",
+        "0"
+      ],
+      "R7": [
+        "4",
+        "6"
+      ],
+      "R8": [
+        "5",
+        "6"
+      ],
+      "C3": [
+        "6",
+        "0"
+      ],
+      "C4": [
+        "1",
+        "7"
+      ],
+      "C5": [
+        "2",
+        "7"
+      ],
+      "C6": [
+        "3",
+        "7"
+      ],
+      "C7": [
+        "7",
+        "0"
+      ],
+      "R9": [
+        "4",
+        "8"
+      ],
+      "R10": [
+        "5",
+        "8"
+      ],
+      "R11": [
+        "6",
+        "8"
+      ],
+      "C8": [
+        "8",
+        "0"
+      ],
+      "R12": [
+        "7",
+        "8"
+      ],
+      "R13": [
+        "1",
+        "8"
+      ],
+      "R14": [
+        "2",
+        "6"
+      ],
+      "R15": [
+        "3",
+        "5"
+      ]
+    }
+  }
+}

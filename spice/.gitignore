@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Testing / caching
+.pytest_cache/
+.cache/
+.coverage
+htmlcov/
+
+# Secrets / local config
+.env
+*.local
+
+# Generated outputs (produced at runtime)
+outputs/
+*.log
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# KiCad auto-backup artifacts
+*-backups/
+.history/

@@ -1,0 +1,56 @@
+{
+  "id": 18,
+  "difficulty": "Extended",
+  "prompt": "Create an RC ladder network with 5 components. Connect a 6V DC source V_in between node 1 and ground (node 0). Connect a 1k resistor R1 between node 1 and node 2. Connect a 0.1uF capacitor C1 between node 2 and ground. Connect a 2k resistor R2 between node 2 and node 3. Connect a 0.2uF capacitor C2 between node 3 and ground.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_in",
+        "type": "Voltage",
+        "value": "6"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "C1",
+        "type": "Capacitor",
+        "value": "0.1uF"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "C2",
+        "type": "Capacitor",
+        "value": "0.2uF"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_in": [
+        "1",
+        "0"
+      ],
+      "R1": [
+        "1",
+        "2"
+      ],
+      "C1": [
+        "2",
+        "0"
+      ],
+      "R2": [
+        "2",
+        "3"
+      ],
+      "C2": [
+        "3",
+        "0"
+      ]
+    }
+  }
+}

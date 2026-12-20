@@ -1,0 +1,56 @@
+{
+  "id": 17,
+  "difficulty": "Extended",
+  "prompt": "Create a mixed series-parallel resistor network with 5 components. Connect a 9V DC voltage source V_src between node 1 and ground (node 0). Connect a 1k ohm resistor R1 between node 1 and node 2. Connect a 2k ohm resistor R2 between node 2 and node 0. Connect a 3k ohm resistor R3 between node 2 and node 3. Connect a 4k ohm resistor R4 between node 3 and node 0.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_src",
+        "type": "Voltage",
+        "value": "9"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "2k"
+      },
+      {
+        "id": "R3",
+        "type": "Resistor",
+        "value": "3k"
+      },
+      {
+        "id": "R4",
+        "type": "Resistor",
+        "value": "4k"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_src": [
+        "1",
+        "0"
+      ],
+      "R1": [
+        "1",
+        "2"
+      ],
+      "R2": [
+        "2",
+        "0"
+      ],
+      "R3": [
+        "2",
+        "3"
+      ],
+      "R4": [
+        "3",
+        "0"
+      ]
+    }
+  }
+}

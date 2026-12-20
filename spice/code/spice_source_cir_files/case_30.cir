@@ -1,0 +1,32 @@
+* Case_30_Extended
+V_main 1 0 DC 20V
+RR1 1 2 1k
+RR2 2 3 2k
+RR3 3 4 3k
+RR4 4 5 4k
+RR5 5 0 5k
+RR6 1 6 1.5k
+RR7 6 7 2.5k
+RR8 7 8 3.5k
+RR9 8 9 4.5k
+RR10 9 0 5.5k
+C1 2 10 0.1uF
+C2 3 10 0.2uF
+C3 4 10 0.3uF
+C4 5 10 0.4uF
+C5 10 0 0.5uF
+C6 6 11 0.6uF
+C7 7 11 0.7uF
+C8 8 11 0.8uF
+RR11 2 6 1k
+RR12 3 7 2k
+RR13 4 8 3k
+RR14 5 9 4k
+RR15 10 11 5k
+RR16 2 11 1k
+RR17 6 10 2k
+RR18 1 10 3k
+RR19 5 11 4k
+RR20 1 11 5k
+.op
+.end

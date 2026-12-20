@@ -1,0 +1,6 @@
+* Case_6_Medium
+V_in 1 0 DC 5V
+RR_filter 1 2 10k
+C_filter 2 0 1uF
+.op
+.end

@@ -1,0 +1,47 @@
+{
+  "id": 9,
+  "difficulty": "Medium",
+  "prompt": "Design an RC charging circuit with a switch. Connect a 12V battery V_bat between node 1 and ground (node 0). Connect a switch modeled as 0.1 ohm resistor when closed R_sw between node 1 and node 2. Connect a 10k resistor R_charge between node 2 and node 3. Connect a 100uF capacitor C_charge between node 3 and ground.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_bat",
+        "type": "Voltage",
+        "value": "12"
+      },
+      {
+        "id": "R_sw",
+        "type": "Resistor",
+        "value": "0.1"
+      },
+      {
+        "id": "R_charge",
+        "type": "Resistor",
+        "value": "10k"
+      },
+      {
+        "id": "C_charge",
+        "type": "Capacitor",
+        "value": "100uF"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_bat": [
+        "1",
+        "0"
+      ],
+      "R_sw": [
+        "1",
+        "2"
+      ],
+      "R_charge": [
+        "2",
+        "3"
+      ],
+      "C_charge": [
+        "3",
+        "0"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+* Case_10_Medium
+V_plus 1 0 DC 5V
+V_minus 0 4 DC 5V
+RR1 1 2 1k
+RR2 2 3 2.2k
+C1 3 0 0.47uF
+RR3 4 5 1.5k
+C2 5 0 0.1uF
+.op
+.end

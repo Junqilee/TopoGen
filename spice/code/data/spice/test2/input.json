@@ -1,0 +1,38 @@
+{
+  "id": 2,
+  "difficulty": "Easy",
+  "prompt": "Design an LED current limiting circuit. A 5V battery named V_bat is connected between node 1 and ground (node 0). Connect a 220 ohm current limiting resistor R_led between node 1 and node 2. Connect a 10 ohm resistor representing the LED between node 2 and ground.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_bat",
+        "type": "Voltage",
+        "value": "5"
+      },
+      {
+        "id": "R_led",
+        "type": "Resistor",
+        "value": "220"
+      },
+      {
+        "id": "D1",
+        "type": "Resistor",
+        "value": "10"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_bat": [
+        "1",
+        "0"
+      ],
+      "R_led": [
+        "1",
+        "2"
+      ],
+      "D1": [
+        "2",
+        "0"
+      ]
+    }
+  }
+}

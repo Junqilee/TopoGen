@@ -1,0 +1,19 @@
+* Case_23_Extended
+V_supply 1 0 DC 12V
+RR1 1 2 1k
+RR2 2 3 2k
+RR3 3 4 3k
+RR4 4 0 4k
+RR5 1 5 1.5k
+RR6 5 6 2.5k
+RR7 6 7 3.5k
+RR8 7 0 4.5k
+RR9 2 5 1k
+RR10 3 6 2k
+RR11 4 7 3k
+RR12 5 8 1k
+RR13 6 8 2k
+RR14 7 8 3k
+RR15 8 0 4k
+.op
+.end

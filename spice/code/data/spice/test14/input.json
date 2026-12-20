@@ -1,0 +1,76 @@
+{
+  "id": 14,
+  "difficulty": "Hard",
+  "prompt": "Design a differential amplifier. Connect a 0.5V DC input V1 between node 1 and ground (node 0). Connect a 1V DC input V2 between node 4 and ground (node 0). Connect a 1k resistor R1 between the non-inverting input node 3 and ground. Connect a 1k resistor R2 between the inverting input node 2 and V1 (node 1). Connect a 10k resistor R3 between the output node 5 and the inverting input node 2. Connect a 10k resistor R4 between the non-inverting input node 3 and V2 (node 4). Use a voltage-controlled voltage source as an ideal op-amp.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V1",
+        "type": "Voltage",
+        "value": "0.5"
+      },
+      {
+        "id": "V2",
+        "type": "Voltage",
+        "value": "1"
+      },
+      {
+        "id": "R1",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R2",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R3",
+        "type": "Resistor",
+        "value": "10k"
+      },
+      {
+        "id": "R4",
+        "type": "Resistor",
+        "value": "10k"
+      },
+      {
+        "id": "E_opamp",
+        "type": "Voltage",
+        "value": "1e6"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V1": [
+        "1",
+        "0"
+      ],
+      "V2": [
+        "4",
+        "0"
+      ],
+      "R1": [
+        "3",
+        "0"
+      ],
+      "R2": [
+        "2",
+        "1"
+      ],
+      "R3": [
+        "5",
+        "2"
+      ],
+      "R4": [
+        "3",
+        "4"
+      ],
+      "E_opamp": [
+        "5",
+        "0",
+        "3",
+        "2"
+      ]
+    }
+  }
+}

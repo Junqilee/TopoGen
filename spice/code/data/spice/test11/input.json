@@ -1,0 +1,49 @@
+{
+  "id": 11,
+  "difficulty": "Hard",
+  "prompt": "Design an inverting amplifier. Connect a 1V DC input signal V_in between node 1 and ground (node 0). Connect a 1k input resistor R_in between node 1 and node 2. Connect a 10k feedback resistor R_f between node 3 and node 2. Use a voltage-controlled voltage source as an ideal op-amp with the non-inverting input connected to ground and the inverting input connected to node 2.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_in",
+        "type": "Voltage",
+        "value": "1"
+      },
+      {
+        "id": "R_in",
+        "type": "Resistor",
+        "value": "1k"
+      },
+      {
+        "id": "R_f",
+        "type": "Resistor",
+        "value": "10k"
+      },
+      {
+        "id": "E_opamp",
+        "type": "Voltage",
+        "value": "1e6"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_in": [
+        "1",
+        "0"
+      ],
+      "R_in": [
+        "1",
+        "2"
+      ],
+      "R_f": [
+        "3",
+        "2"
+      ],
+      "E_opamp": [
+        "3",
+        "0",
+        "0",
+        "2"
+      ]
+    }
+  }
+}

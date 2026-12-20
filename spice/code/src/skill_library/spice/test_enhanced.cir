@@ -1,0 +1,6 @@
+* TopoGen_test_enhanced
+V1 1 0 DC 10V
+RR1 1 2 1k
+RR2 2 0 2k
+.op
+.end

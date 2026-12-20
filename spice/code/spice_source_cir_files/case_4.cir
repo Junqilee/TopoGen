@@ -1,0 +1,6 @@
+* Case_4_Easy
+V_power 1 0 DC 9V
+RR1 1 0 1k
+RR2 1 0 2k
+.op
+.end

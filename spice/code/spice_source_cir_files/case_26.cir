@@ -1,0 +1,24 @@
+* Case_26_Extended
+V_src 1 0 DC 12V
+RR1 1 2 1k
+C1 2 0 0.1uF
+RR2 2 3 2k
+C2 3 0 0.2uF
+RR3 3 4 3k
+C3 4 0 0.3uF
+RR4 4 5 4k
+C4 5 0 0.4uF
+RR5 2 6 1.5k
+C5 6 0 0.15uF
+RR6 3 7 2.5k
+C6 7 0 0.25uF
+RR7 4 8 3.5k
+C7 8 0 0.35uF
+RR8 5 9 4.5k
+C8 9 0 0.45uF
+RR9 6 7 1k
+RR10 7 8 2k
+RR11 8 9 3k
+RR12 6 9 4k
+.op
+.end

@@ -1,0 +1,38 @@
+{
+  "id": 7,
+  "difficulty": "Medium",
+  "prompt": "Design an RC high-pass filter. A 3V DC source V_src is connected between node 1 and ground (node 0). A 0.1uF capacitor C_couple connects node 1 to node 2. A 10k resistor R_load connects node 2 to ground.",
+  "gt_gir": {
+    "explicit_entity_tensor": [
+      {
+        "id": "V_src",
+        "type": "Voltage",
+        "value": "3"
+      },
+      {
+        "id": "C_couple",
+        "type": "Capacitor",
+        "value": "0.1uF"
+      },
+      {
+        "id": "R_load",
+        "type": "Resistor",
+        "value": "10k"
+      }
+    ],
+    "logical_dependency_tensor": {
+      "V_src": [
+        "1",
+        "0"
+      ],
+      "C_couple": [
+        "1",
+        "2"
+      ],
+      "R_load": [
+        "2",
+        "0"
+      ]
+    }
+  }
+}

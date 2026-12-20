@@ -1,0 +1,6 @@
+* Case_7_Medium
+V_src 1 0 DC 3V
+C_couple 1 2 0.1uF
+RR_load 2 0 10k
+.op
+.end

@@ -1,0 +1,8 @@
+* Case_18_Extended
+V_in 1 0 DC 6V
+RR1 1 2 1k
+C1 2 0 0.1uF
+RR2 2 3 2k
+C2 3 0 0.2uF
+.op
+.end

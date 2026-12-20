@@ -1,0 +1,10 @@
+* Case_14_Hard
+V1 1 0 DC 0.5V
+V2 4 0 DC 1V
+RR1 3 0 1k
+RR2 2 1 1k
+RR3 5 2 10k
+RR4 3 4 10k
+E_opamp 5 0 3 2 1e6
+.op
+.end
