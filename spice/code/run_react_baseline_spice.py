@@ -477,7 +477,7 @@ class ReActEvaluator:
                 # Run SPICE simulation
                 try:
                     from src.config import get_ngspice_path
-                    ngspice_path = get_ngspice_path() or "D:\\ngspice\\Spice64\\bin\\ngspice.exe"
+                    ngspice_path = get_ngspice_path() or "ngspice"
 
                     sim_result = subprocess.run(
                         [ngspice_path, '-b', str(dest_circuit)],

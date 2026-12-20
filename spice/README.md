@@ -1,16 +1,16 @@
 # TopoGen v2
 
-**TopoGen v2** is a neuro-symbolic, multi-modal simulation auto-generation framework. It converts multi-modal design intents (natural-language descriptions + sketches/images) into executable engineering simulation files (SPICE netlists, SUMO road networks, etc.) through a dual-agent Generator–Auditor negotiation protocol, without requiring the user to write any simulation configuration by hand.
+This directory contains the SPICE code tree supplied alongside the traffic code in this TopoGen release staging package. It is included as a separate component; its exact correspondence to the AAAI 2027 paper experiments remains under review. See the repository root README for release status.
 
 The core idea is a domain-agnostic **GIR (Graph-based Intermediate Representation)**: multi-modal intent is first mapped to a structured graph, which is then compiled into domain-specific simulation artifacts via a modular skill library.
 
 - **Input:** multi-modal intent (text + sketch/image)
 - **Output:** domain-specific simulation files (`.cir`, `.net.xml`, …)
 - **Intermediate representation:** GIR (Graph-based Intermediate Representation)
-- **Core mechanism:** Generator–Auditor dual-agent negotiation (up to 3 rounds)
+- **Core mechanism:** Generator–Auditor negotiation
 - **Supported domains:** SPICE (circuit simulation), SUMO (traffic simulation); easily extensible to Truss, ANSYS, etc.
 
-This repository contains the source code accompanying the ICML 2026 submission.
+The usage instructions below were carried over with the source tree and should be checked against the final paper and release configuration before relying on them for reproduction.
 
 ---
 
@@ -224,13 +224,13 @@ Results are written to `code/outputs/<domain>/` (generated at runtime, not inclu
 
 This project is released under the **MIT License** — see [`LICENSE`](LICENSE).
 
-If you use TopoGen v2 in your research, please cite:
+If you use this software, please cite the associated paper after its final bibliographic details are available:
 
 ```bibtex
 @software{topogen_v2,
-  title     = {TopoGen v2: Cross-Domain Graph-based Intermediate Representation Framework},
+  title     = {TopoGen: Topological Reasoning Before Execution for Topology-Constrained Simulation Generation},
   author    = {TopoGen Authors},
   year      = {2026},
-  note      = {ICML 2026 submission}
+  note      = {Preprint}
 }
 ```

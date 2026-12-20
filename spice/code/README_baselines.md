@@ -201,7 +201,7 @@ Based on preliminary testing:
 ### Import Errors
 ```bash
 # Ensure you're in the correct directory
-cd E:\00 我的科研\09 2026ICML_TopoGen\TopoGen_v2
+cd <repository-root>/spice
 
 # Check Python path
 python -c "import sys; print(sys.path)"
@@ -230,10 +230,10 @@ python test_image_input.py
 # Check ngspice
 which ngspice
 # or
-D:\ngspice\Spice64\bin\ngspice.exe -v
+ngspice -v
 
 # Update .env
-NGSPICE_PATH=D:\\ngspice\\Spice64\\bin\\ngspice.exe
+NGSPICE_PATH=/path/to/ngspice
 ```
 
 ## Integration with TopoGen
