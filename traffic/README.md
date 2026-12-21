@@ -106,11 +106,11 @@ The current files contain five seeds for each of the 10-, 20-, 30-, 40-, and 50-
 
 ## Evaluation metric notes
 
-`scripts/evaluate_predictions.py` defaults to `REQUIRE_SUCCESS = True`. In that mode, unsuccessful runs are excluded from the Node F1, Edge F1, and exact-topology denominators. Missing prediction/metadata pairs and missing ground truth are also skipped. The generated `evaluation_summary.json` reports the total number of sample directories, included sample count (the F1 denominator), successful samples evaluated, skipped counts, and whether the success filter was enabled. Always report these counts alongside F1 and executability-related results.
+`scripts/evaluate_predictions.py` defaults to `REQUIRE_SUCCESS = True`. In that mode, unsuccessful runs are excluded from the Node F1, Edge F1, and exact-topology denominators. Missing prediction/metadata pairs and missing ground truth are also skipped. The generated `evaluation_summary.json` reports the included sample count (`sample_count`, which is the F1 denominator), skipped missing items, and skipped unsuccessful runs. Always report these counts alongside F1 and executability-related results.
 
-The field historically named `accessibility` computes `1 / attempt_count` for a successful parsed result and zero otherwise. It is a retry-weighted parse/availability score; it does not measure native SUMO compilation or simulation success. New output also labels this value `retry_weighted_parse_score`; the old field remains as a compatibility alias for existing analysis scripts. Do not describe it as simulator executability.
+The field named `accessibility` computes `1 / attempt_count` for a successful parsed result and zero otherwise. It is a retry-weighted parse/availability score; it does not measure native SUMO compilation or simulation success. Do not describe it as simulator executability.
 
-The evaluator currently compares node coordinates by array index and then scores directed adjacency entries. It does not implement the minimum-cost one-to-one coordinate assignment described in the rebuttal. Therefore, confirm which evaluator version produced the paper's reported scores before using or comparing this script.
+The evaluator aligns predicted and reference nodes with a minimum-cost one-to-one assignment based on Euclidean distance, retaining coordinate matches within `1e-6` in the reference coordinate frame. Directed edges whose predicted endpoints cannot be matched count as false positives. This matches the evaluation procedure described in the rebuttal. The released package does not include all raw prediction records needed to independently regenerate every reported paper score.
 
 ## Notes For Reviewers
 

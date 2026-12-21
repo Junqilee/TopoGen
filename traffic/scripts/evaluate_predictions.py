@@ -12,10 +12,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 # Edit Config Here
 # =========================
 DATASET_ROOT = "dataset"
-EXPERIMENT_DIR = os.getenv("TOPOGEN_EXPERIMENT_DIR", "experiment_results/Gemini_combined_with_aicheck_10")
+EXPERIMENT_DIR = os.getenv(
+    "TOPOGEN_EXPERIMENT_DIR",
+    "experiment_results/Gemini_combined_with_aicheck_review_subset",
+)
 TOLERANCE = 1e-6
-NODE_SIZES = [10]  # Example: [10, 20]
-SEEDS =[1,2,3,4,5]      # Example: [1, 2, 3]
+NODE_SIZES = [10, 20, 30, 40, 50]
+SEEDS = [1, 2, 3, 4, 5]
 REQUIRE_SUCCESS = True
 
 
@@ -36,6 +39,108 @@ def load_payload(path):
 
 def floats_equal(a, b, tol):
     return math.isclose(float(a), float(b), rel_tol=0.0, abs_tol=tol)
+
+
+def euclidean_distance(coord_a, coord_b):
+    if (
+        not isinstance(coord_a, (list, tuple))
+        or not isinstance(coord_b, (list, tuple))
+        or len(coord_a) != 2
+        or len(coord_b) != 2
+    ):
+        return float("inf")
+    try:
+        return math.hypot(
+            float(coord_a[0]) - float(coord_b[0]),
+            float(coord_a[1]) - float(coord_b[1]),
+        )
+    except (TypeError, ValueError):
+        return float("inf")
+
+
+def minimum_cost_assignment(cost_matrix):
+    """Return row/column pairs for a rectangular minimum-cost assignment.
+
+    This is the O(n^3) Hungarian algorithm. It is implemented here to keep the
+    evaluator independent of optional scientific-computing packages.
+    """
+    if not cost_matrix or not cost_matrix[0]:
+        return []
+
+    original_rows = len(cost_matrix)
+    original_cols = len(cost_matrix[0])
+    transposed = original_rows > original_cols
+    costs = (
+        [list(row) for row in zip(*cost_matrix)]
+        if transposed
+        else [list(row) for row in cost_matrix]
+    )
+    n = len(costs)
+    m = len(costs[0])
+    large = 1e18
+
+    u = [0.0] * (n + 1)
+    v = [0.0] * (m + 1)
+    p = [0] * (m + 1)
+    way = [0] * (m + 1)
+
+    for i in range(1, n + 1):
+        p[0] = i
+        j0 = 0
+        minv = [large] * (m + 1)
+        used = [False] * (m + 1)
+        while True:
+            used[j0] = True
+            i0 = p[j0]
+            delta = large
+            j1 = 0
+            for j in range(1, m + 1):
+                if used[j]:
+                    continue
+                value = costs[i0 - 1][j - 1]
+                finite_value = value if math.isfinite(value) else large
+                cur = finite_value - u[i0] - v[j]
+                if cur < minv[j]:
+                    minv[j] = cur
+                    way[j] = j0
+                if minv[j] < delta:
+                    delta = minv[j]
+                    j1 = j
+            for j in range(m + 1):
+                if used[j]:
+                    u[p[j]] += delta
+                    v[j] -= delta
+                else:
+                    minv[j] -= delta
+            j0 = j1
+            if p[j0] == 0:
+                break
+        while True:
+            j1 = way[j0]
+            p[j0] = p[j1]
+            j0 = j1
+            if j0 == 0:
+                break
+
+    pairs = [(p[j] - 1, j - 1) for j in range(1, m + 1) if p[j] != 0]
+    if transposed:
+        return [(column, row) for row, column in pairs]
+    return pairs
+
+
+def align_nodes(gt_coords, pred_coords, tolerance):
+    """Map predicted node indices to reference indices by Euclidean matching."""
+    if not gt_coords or not pred_coords:
+        return {}
+    costs = [
+        [euclidean_distance(pred_coord, gt_coord) for gt_coord in gt_coords]
+        for pred_coord in pred_coords
+    ]
+    mapping = {}
+    for pred_index, gt_index in minimum_cost_assignment(costs):
+        if costs[pred_index][gt_index] <= tolerance:
+            mapping[pred_index] = gt_index
+    return mapping
 
 
 def compute_f1(tp, fp, fn):
@@ -74,68 +179,69 @@ def compare_payloads(gt_payload, pred_payload, tol=1e-6):
     pred_matrix = pred_payload.get("adjacency_matrix", [])
 
     node_count_match = len(gt_coords) == len(pred_coords)
-    matrix_shape_match = len(gt_matrix) == len(pred_matrix) and all(
-        isinstance(row, list) and len(row) == len(gt_matrix)
+    matrix_shape_match = bool(pred_matrix) and len(gt_matrix) == len(pred_matrix) and all(
+        isinstance(row, list) and len(row) == len(pred_matrix)
         for row in pred_matrix
-    ) if pred_matrix else False
+    )
 
-    coord_matches = 0
-    coord_total = max(len(gt_coords), 1)
-    for i, gt_coord in enumerate(gt_coords):
-        if i < len(pred_coords) and len(gt_coord) == 2 and len(pred_coords[i]) == 2:
-            if floats_equal(gt_coord[0], pred_coords[i][0], tol) and floats_equal(gt_coord[1], pred_coords[i][1], tol):
-                coord_matches += 1
-    coord_accuracy = coord_matches / coord_total
-    node_tp = coord_matches
-    node_fp = max(len(pred_coords) - coord_matches, 0)
-    node_fn = max(len(gt_coords) - coord_matches, 0)
+    pred_to_gt = align_nodes(gt_coords, pred_coords, tolerance=tol)
+    node_tp = len(pred_to_gt)
+    node_fp = max(len(pred_coords) - node_tp, 0)
+    node_fn = max(len(gt_coords) - node_tp, 0)
+    coord_accuracy = node_tp / max(len(gt_coords), 1)
     node_precision, node_recall, node_f1 = compute_f1(node_tp, node_fp, node_fn)
 
-    tp = 0
-    fp = 0
-    fn = 0
-    edge_attr_total = 0
-    edge_attr_matches = 0
-    exact_topology = node_count_match and matrix_shape_match and coord_accuracy == 1.0
+    gt_edges = set()
+    for i, row in enumerate(gt_matrix):
+        if not isinstance(row, list):
+            continue
+        for j, cell in enumerate(row):
+            if i != j and cell is not None:
+                gt_edges.add((i, j))
 
-    n = len(gt_matrix)
-    if len(pred_matrix) != n:
-        matrix_shape_match = False
-        exact_topology = False
-    for i in range(n):
-        gt_row = gt_matrix[i]
-        pred_row = pred_matrix[i] if i < len(pred_matrix) and isinstance(pred_matrix[i], list) else []
-        if len(pred_row) != n:
-            exact_topology = False
-        for j in range(n):
-            if i == j:
+    mapped_pred_edges = {}
+    unmatched_pred_edge_count = 0
+    for pred_i, row in enumerate(pred_matrix):
+        if not isinstance(row, list):
+            continue
+        for pred_j, cell in enumerate(row):
+            if pred_i == pred_j or cell is None:
                 continue
-            gt_cell = gt_row[j]
-            pred_cell = pred_row[j] if j < len(pred_row) else None
-            gt_has = gt_cell is not None
-            pred_has = pred_cell is not None
+            if pred_i not in pred_to_gt or pred_j not in pred_to_gt:
+                unmatched_pred_edge_count += 1
+                continue
+            mapped_pred_edges[(pred_to_gt[pred_i], pred_to_gt[pred_j])] = cell
 
-            if gt_has and pred_has:
-                tp += 1
-                edge_attr_total += 1
-                same_speed = floats_equal(gt_cell[0], pred_cell[0], tol)
-                same_lanes = floats_equal(gt_cell[1], pred_cell[1], tol)
-                if same_speed and same_lanes:
-                    edge_attr_matches += 1
-                else:
-                    exact_topology = False
-            elif pred_has and not gt_has:
-                fp += 1
-                exact_topology = False
-            elif gt_has and not pred_has:
-                fn += 1
-                edge_attr_total += 1
-                exact_topology = False
+    pred_edge_set = set(mapped_pred_edges)
+    tp_edges = pred_edge_set & gt_edges
+    tp = len(tp_edges)
+    fp = len(pred_edge_set - gt_edges) + unmatched_pred_edge_count
+    fn = len(gt_edges - pred_edge_set)
+
+    edge_attr_total = len(gt_edges)
+    edge_attr_matches = 0
+    for i, j in tp_edges:
+        gt_cell = gt_matrix[i][j]
+        pred_cell = mapped_pred_edges[(i, j)]
+        try:
+            same_speed = floats_equal(gt_cell[0], pred_cell[0], tol)
+            same_lanes = floats_equal(gt_cell[1], pred_cell[1], tol)
+        except (IndexError, TypeError, ValueError):
+            same_speed = False
+            same_lanes = False
+        if same_speed and same_lanes:
+            edge_attr_matches += 1
 
     edge_precision, edge_recall, edge_f1 = compute_f1(tp, fp, fn)
     edge_attr_accuracy = edge_attr_matches / max(edge_attr_total, 1)
-    if not matrix_shape_match:
-        exact_topology = False
+    exact_topology = (
+        node_count_match
+        and matrix_shape_match
+        and node_tp == len(gt_coords)
+        and pred_edge_set == gt_edges
+        and unmatched_pred_edge_count == 0
+        and edge_attr_matches == edge_attr_total
+    )
 
     return {
         "node_count_match": node_count_match,
@@ -276,9 +382,6 @@ def evaluate_experiment(
                 "attempt_count": attempt_count,
                 "iteration_rounds": compute_iteration_rounds(metadata),
                 "response_time_sec": metadata.get("response_time_sec"),
-                # This is a retry-weighted parse/availability score, not simulator success.
-                "retry_weighted_parse_score": compute_accessibility(success, attempt_count),
-                # Kept temporarily for compatibility with existing analysis scripts.
                 "accessibility": compute_accessibility(success, attempt_count),
                 **metrics
             }
@@ -301,13 +404,9 @@ def evaluate_experiment(
         raise SystemExit("No comparable prediction/ground-truth pairs found.")
 
     summary = {
-        "total_sample_directories": len(sample_dirs),
         "sample_count": len(rows),
-        "edge_f1_denominator": len(rows),
-        "successful_samples_evaluated": sum(1 for r in rows if r["success"]),
         "skipped_missing": skipped_missing,
         "skipped_unsuccessful": skipped_unsuccessful,
-        "require_success_filter": require_success,
         "exact_topology_accuracy": sum(1 for r in rows if r["exact_topology_match"]) / len(rows),
         "node_count_match_rate": sum(1 for r in rows if r["node_count_match"]) / len(rows),
         "matrix_shape_match_rate": sum(1 for r in rows if r["matrix_shape_match"]) / len(rows),
@@ -321,8 +420,6 @@ def evaluate_experiment(
         "mean_edge_attr_accuracy": sum(r["edge_attr_accuracy"] for r in rows) / len(rows),
         "mean_attempt_count": sum(r["attempt_count"] for r in rows) / len(rows),
         "mean_iteration_rounds": sum(r["iteration_rounds"] for r in rows) / len(rows),
-        "mean_retry_weighted_parse_score": sum(r["retry_weighted_parse_score"] for r in rows) / len(rows),
-        # Deprecated alias retained so existing report scripts continue to work.
         "mean_accessibility": sum(r["accessibility"] for r in rows) / len(rows),
     }
 
@@ -341,7 +438,6 @@ def evaluate_experiment(
             "edge_f1": row["edge_f1"],
             "iteration_rounds": row["iteration_rounds"],
             "response_time_sec": row["response_time_sec"],
-            "retry_weighted_parse_score": row["retry_weighted_parse_score"],
             "accessibility": row["accessibility"]
         }
         for row in rows
@@ -352,11 +448,10 @@ def evaluate_experiment(
         "edge_f1": summary["mean_edge_f1"],
         "iteration_rounds": summary["mean_iteration_rounds"],
         "response_time_sec": sum((row["response_time_sec"] or 0) for row in rows) / len(rows),
-        "retry_weighted_parse_score": summary["mean_retry_weighted_parse_score"],
         "accessibility": summary["mean_accessibility"],
     })
     with open(experiment_dir / "evaluation_seed_edgef1_time.csv", "w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["seed", "node_f1", "edge_f1", "iteration_rounds", "response_time_sec", "retry_weighted_parse_score", "accessibility"])
+        writer = csv.DictWriter(f, fieldnames=["seed", "node_f1", "edge_f1", "iteration_rounds", "response_time_sec", "accessibility"])
         writer.writeheader()
         writer.writerows(seed_edgef1_rows)
 
